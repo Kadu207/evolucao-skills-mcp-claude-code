@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install API deps
+        run: pip install -r apps/api/requirements.txt
+      - name: Pytest
+        run: pytest tests -v
+      - name: Ruff
+        run: pip install ruff && ruff check apps/api tests
+
+  lint-md:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required docs
+        run: |
+          test -f AGENTS.md
+          test -f CLAUDE.md
+          test -f specs/00-product.md
+          test -f docs/handoff-cursor-claude.md

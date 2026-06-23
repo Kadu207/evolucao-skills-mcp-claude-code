@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "inova-runtime-mcp-local": {
+      "comment": "Apontar para repo pai quando disponível",
+      "command": "node",
+      "args": [
+        "../Evolução de Skills e MCP/mcps/inova-runtime-mcp/runtime/src/server.mjs"
+      ],
+      "env": {
+        "MCP_WORKSPACE_ROOT": "..",
+        "INOVA_RUNTIME_ROOT": "../Evolução de Skills e MCP/inova-runtime"
+      }
+    },
+    "github-governance-mcp-local": {
+      "command": "node",
+      "args": [
+        "../Evolução de Skills e MCP/mcps/github-governance-mcp/runtime/src/server.mjs"
+      ],
+      "env": {
+        "MCP_WORKSPACE_ROOT": ".."
+      }
+    }
+  }
+}

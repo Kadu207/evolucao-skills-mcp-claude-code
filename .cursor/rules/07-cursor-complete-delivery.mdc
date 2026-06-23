@@ -1,0 +1,16 @@
+---
+description: Cursor deve entregar projeto 100% funcional antes do handoff ao Claude Code
+alwaysApply: true
+---
+
+# Entrega Completa (Cursor)
+
+Antes de declarar handoff ao Claude Code:
+
+- Nenhum stub vazio ou TODO crítico em `apps/`, `workers/`, `infra/`
+- `/specs/` 00–09 preenchidos
+- `docker-compose up` sobe postgres, redis, rabbitmq
+- Testes escritos (falhas OK — Claude corrige)
+- Validação adversarial é do **Claude Code**
+
+Cursor implementa 100%; Claude valida.

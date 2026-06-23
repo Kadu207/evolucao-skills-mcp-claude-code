@@ -1,0 +1,21 @@
+---
+description: Fluxo SDD, TDD e segurança — Spec-first, multi-tenant, LGPD
+alwaysApply: true
+---
+
+# Regra SDD + TDD
+
+- Papéis: `/pesquisador`, `/roteirista`, `/estrutural`, `/orquestrador`, `/testador`, `/validador`, `/finalizador`
+- Antes de codar: validar spec em `/specs/` ou `.specify/features/`
+- Toda regra de negócio: teste Red → Green
+
+# Stack
+
+- Backend: FastAPI (Python) ou NestJS — ver specs/02-architecture.md
+- Banco: PostgreSQL, `tenant_id`, RLS quando aplicável
+- Mensageria: RabbitMQ; governança: inova-runtime (repo pai)
+
+# Segurança
+
+- Sem secrets no repo; OWASP; LGPD by design
+- CI bloqueia merge com falha lint/test/security

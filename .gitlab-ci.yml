@@ -1,0 +1,24 @@
+stages:
+  - lint
+  - test
+  - build
+
+lint:docs:
+  stage: lint
+  script:
+    - test -f AGENTS.md && test -f CLAUDE.md
+
+test:api:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -r apps/api/requirements.txt
+    - pytest tests -v
+
+build:api:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  script:
+    - docker build -t inova-api apps/api

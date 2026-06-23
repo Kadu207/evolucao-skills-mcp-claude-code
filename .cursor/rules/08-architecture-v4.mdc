@@ -1,0 +1,15 @@
+---
+description: Arquitetura oficial Inova v4.0 — stack, event-driven, fases de escala
+globs: "{apps/**,workers/**,infra/**,specs/**}"
+alwaysApply: false
+---
+
+# Arquitetura Inova v4.0
+
+Stack Fase 1: PostgreSQL + Redis + RabbitMQ + Docker + Traefik.
+
+Fluxo: Frontend → API → Backend Core → RabbitMQ → Workers → PG + Redis → Object Storage → CDN.
+
+Event Driven First para email, WhatsApp, OCR, IA, relatórios, auditoria (retry, DLQ, idempotência).
+
+Escala: índices → pooling → cache → read replicas → NATS → K8s. Sem complexidade prematura.

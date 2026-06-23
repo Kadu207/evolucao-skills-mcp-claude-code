@@ -1,0 +1,11 @@
+---
+description: Workers de negócio, filas RabbitMQ, eventos e multi-tenant
+globs: "workers/**"
+alwaysApply: false
+---
+
+# Workers de Negócio
+
+Cada worker: fila `queue.{nome}`, DLQ `dlq.{nome}`, eventos `entidade.acao`, retry, idempotência, `tenant_id`, logs com `correlation_id`.
+
+Filas: email, whatsapp, notification, billing, payment, ocr, ai, report, audit, integration, backup.

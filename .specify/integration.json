@@ -1,0 +1,5 @@
+{
+  "integration": "cursor-agent",
+  "specKitVersion": "1.0",
+  "hybridSpecsPath": "specs"
+}

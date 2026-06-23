@@ -1,0 +1,27 @@
+---
+description: Referência comandos Inova, MCPs, skills e fluxo Cursor→Claude
+alwaysApply: true
+---
+
+# Comandos e Integração
+
+## Chat Cursor
+
+- `/plot-twist` — decisão arquitetural (usar após handoff ou score ≥ 10)
+- `/decision-review` — consolidar critics
+
+## Skills locais
+
+Ver `.cursor/skills/inova-*` e `AGENTS.md`
+
+## Repo pai (reutilizar)
+
+`../Evolução de Skills e MCP/.cursor/skills/`: inova-orchestrator, plot-twist, critique-layer, decision-engine, governed-bootstrap-delivery, etc.
+
+## MCP
+
+`.cursor/mcp.json` — configurar paths relativos ao repo pai quando em monorepo local.
+
+## Handoff
+
+Cursor completa → `docs/handoff-cursor-claude.md` → Claude Code (`CLAUDE.md`)

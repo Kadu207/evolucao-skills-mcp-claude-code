@@ -25,5 +25,5 @@ class AuditWorker(WorkerBase):
         payload = envelope["payload"]
         require_payload_keys(payload, "action")
         # Persistir em audit_logs (tenant_id do envelope, nunca do payload alone)
-        actor_id = payload.get("actor_id")
+        _actor_id = payload.get("actor_id")
         _metadata = payload.get("metadata", {})
